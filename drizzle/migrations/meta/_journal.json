@@ -64,6 +64,27 @@
       "when": 1794930113737,
       "tag": "0008_fix_admin_audit_trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797525461756,
+      "tag": "0009_projects_and_contests",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797525925851,
+      "tag": "0010_project_moderation_and_photo_privacy",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797526078721,
+      "tag": "0011_tighten_board_privileges",
+      "breakpoints": true
     }
   ]
 }

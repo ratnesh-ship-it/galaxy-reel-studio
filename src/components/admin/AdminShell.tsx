@@ -1,16 +1,16 @@
 import { Link, Outlet, useNavigate, useRouter, useLocation } from '@tanstack/react-router';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { LayoutDashboard, Users, Building2, Inbox, Shield, LogOut, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Users, Building2, Inbox, Shield, LogOut, Menu, X, Briefcase, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { BrandLogo } from '@/components/site/Layout';
 import { supabase } from '@/integrations/supabase/client';
 import { adminUser, idleExpired, clearAdminCache } from '@/lib/admin';
-const links=[{to:'/admin/overview',label:'Overview',icon:LayoutDashboard},{to:'/admin/creators',label:'Creators',icon:Users},{to:'/admin/brands',label:'Brands',icon:Building2},{to:'/admin/hire-requests',label:'Hire Requests',icon:Inbox},{to:'/admin/admins',label:'Admins',icon:Shield}] as const;
+const links=[{to:'/admin/overview',label:'Overview',icon:LayoutDashboard},{to:'/admin/creators',label:'Creators',icon:Users},{to:'/admin/brands',label:'Brands',icon:Building2},{to:'/admin/hire-requests',label:'Hire Requests',icon:Inbox},{to:'/admin/projects',label:'Projects',icon:Briefcase},{to:'/admin/contests',label:'Contests',icon:Trophy},{to:'/admin/admins',label:'Admins',icon:Shield}] as const;
 export function AdminShell(){
  const navigate=useNavigate(); const router=useRouter(); const queryClient=useQueryClient(); const location=useLocation(); const [email,setEmail]=useState(''); const [menuOpen,setMenuOpen]=useState(false);
  const current=links.find(link=>location.pathname.startsWith(link.to))??links[0];
- const descriptions:Record<string,string>={Overview:'A snapshot of your JOMOVERSE workspace',Creators:'Manage creator profiles and visibility',Brands:'Manage brand registrations and contacts','Hire Requests':'Track enquiries and connect brands with creators',Admins:'Manage access to your private workspace'};
+ const descriptions:Record<string,string>={Overview:'A snapshot of your JOMOVERSE workspace',Creators:'Manage creator profiles and visibility',Brands:'Manage brand registrations and contacts','Hire Requests':'Track enquiries and connect brands with creators',Projects:'Review posted projects and creator proposals',Contests:'Create and manage contests for AI creators',Admins:'Manage access to your private workspace'};
  useEffect(()=>setMenuOpen(false),[location.pathname]);
  async function logout(){clearAdminCache();await queryClient.cancelQueries();queryClient.clear();await supabase.auth.signOut();await navigate({to:'/admin',replace:true});}
  useEffect(()=>{let last=Date.now();let leaving=false;adminUser().then(user=>setEmail(user?.email??''));const touch=()=>{if(idleExpired(last,Date.now())){if(!leaving){leaving=true;void logout();}}else last=Date.now();};const timer=setInterval(()=>{if(idleExpired(last,Date.now())&&!leaving){leaving=true;void logout();}},1000);const events=['pointerdown','keydown','scroll','touchstart'];events.forEach(event=>window.addEventListener(event,touch,{passive:true}));const {data}=supabase.auth.onAuthStateChange(event=>{if(!['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event))return;void router.invalidate();if(event!=='SIGNED_OUT')void queryClient.invalidateQueries();});return()=>{clearInterval(timer);events.forEach(event=>window.removeEventListener(event,touch));data.subscription.unsubscribe();};},[]);

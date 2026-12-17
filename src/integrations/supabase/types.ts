@@ -116,6 +116,49 @@ export type Database = {
         }
         Relationships: []
       }
+      contests: {
+        Row: {
+          banner_path: string | null
+          brief: string
+          created_at: string
+          deadline: string
+          id: string
+          is_published: boolean
+          prizes: string
+          registration_fee_usd: number
+          rules: string
+          title: string
+          video_length: string
+        }
+        ComputedFields: never
+        Insert: {
+          banner_path?: string | null
+          brief: string
+          created_at?: string
+          deadline: string
+          id?: string
+          is_published?: boolean
+          prizes: string
+          registration_fee_usd?: number
+          rules: string
+          title: string
+          video_length: string
+        }
+        Update: {
+          banner_path?: string | null
+          brief?: string
+          created_at?: string
+          deadline?: string
+          id?: string
+          is_published?: boolean
+          prizes?: string
+          registration_fee_usd?: number
+          rules?: string
+          title?: string
+          video_length?: string
+        }
+        Relationships: []
+      }
       creator_registrations: {
         Row: {
           avatar_slug: string
@@ -230,6 +273,125 @@ export type Database = {
             referencedColumns: ["public_id"]
           },
         ]
+      }
+      member_profiles: {
+        Row: {
+          account_type: string
+          contact_email: string
+          created_at: string
+          display_name: string
+          photo_path: string | null
+          role_title: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          account_type: string
+          contact_email: string
+          created_at?: string
+          display_name: string
+          photo_path?: string | null
+          role_title?: string | null
+          user_id?: string
+        }
+        Update: {
+          account_type?: string
+          contact_email?: string
+          created_at?: string
+          display_name?: string
+          photo_path?: string | null
+          role_title?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      project_proposals: {
+        Row: {
+          created_at: string
+          creator_id: string
+          id: string
+          message: string
+          portfolio_link: string | null
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          creator_id?: string
+          id?: string
+          message: string
+          portfolio_link?: string | null
+          project_id: string
+        }
+        Update: {
+          created_at?: string
+          creator_id?: string
+          id?: string
+          message?: string
+          portfolio_link?: string | null
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_proposals_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          admin_hidden: boolean
+          budget: string
+          category: string
+          created_at: string
+          deadline: string
+          description: string
+          duration_format: string
+          id: string
+          is_published: boolean
+          owner_id: string
+          poster_name: string
+          poster_photo_path: string | null
+          poster_role: string | null
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_hidden?: boolean
+          budget: string
+          category: string
+          created_at?: string
+          deadline: string
+          description: string
+          duration_format: string
+          id?: string
+          is_published?: boolean
+          owner_id?: string
+          poster_name?: string
+          poster_photo_path?: string | null
+          poster_role?: string | null
+          title: string
+        }
+        Update: {
+          admin_hidden?: boolean
+          budget?: string
+          category?: string
+          created_at?: string
+          deadline?: string
+          description?: string
+          duration_format?: string
+          id?: string
+          is_published?: boolean
+          owner_id?: string
+          poster_name?: string
+          poster_photo_path?: string | null
+          poster_role?: string | null
+          title?: string
+        }
+        Relationships: []
       }
       public_creators: {
         Row: {

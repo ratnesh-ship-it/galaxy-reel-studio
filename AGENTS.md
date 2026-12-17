@@ -53,3 +53,6 @@ use the editor.
 - Admin presentation shares field labels, date formatting, truncation tooltips and status pills; keep styling scoped to the private workspace so public pages do not change.
 - Admin membership references user UUIDs without managed-schema foreign keys; only privileged invitation handlers manage membership, while database triggers audit private record mutations and remove deleted public profiles atomically.
 - Vercel builds (VERCEL env set) switch the server output to the vercel preset in vite.config.ts; Lovable builds force their own target, so both hosts build from the same code. Never add an index.html rewrite.
+
+- Member (brand/creator) features live in `src/components/board/*`, `src/lib/board.ts` and `src/hooks/use-member.ts`; their pages are public routes that gate actions inline, because `_authenticated` is the admin gate and redirects to `/admin`.
+- New tables inherit full default privileges for anon/authenticated: REVOKE ALL first, then grant, or column-level grants are ignored. Uploaded images sit in the private `public-media` bucket and are shown through short-lived signed links (public buckets are blocked).

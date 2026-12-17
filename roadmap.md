@@ -22,3 +22,6 @@
 - [ ] Activate the admin invitation/reset link on the published site — waiting for publication; inbox delivery is not independently verified.
 - [x] Polish admin navigation, tables, detail cards, overview and dialogs without changing data or security.
 - [x] Verify signed-in admin layouts at 1440px and 390px, menus, editing, bulk selection and delete confirmation; 31 tests passed. No existing records modified or deleted.
+- [x] Add member sign-in, Projects board, brand "Post a Project" dashboard and creator proposals. Access rules verified with a rolled-back dry run; signed-in screens not yet exercised in a browser (no test account).
+- [x] Add Contests pages and admin contest management (admin screens not yet exercised signed in).
+- [ ] Take the $20 contest registration payment — Lovable Payments is unavailable for India; Razorpay needs the user's go-ahead (question skipped).

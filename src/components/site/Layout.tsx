@@ -6,6 +6,7 @@ import { Menu, X, Instagram, Linkedin, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createPortal } from "react-dom";
 import { Container, btn, EASE } from "./ui";
+import { useSession } from "@/hooks/use-member";
 
 const Starfield = lazy(() => import("@/components/three/Starfield"));
 
@@ -15,6 +16,8 @@ export const nav = [
   { to: "/brands", label: "For Brands" },
   { to: "/creators", label: "For Creators" },
   { to: "/community", label: "Community" },
+  { to: "/projects", label: "Projects" },
+  { to: "/contests", label: "Contests" },
 ] as const;
 
 export function BrandLogo({ className = "h-[18px] w-auto md:h-[22px]" }: { className?: string }) {
@@ -32,6 +35,8 @@ export function Wordmark() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  // The account link follows the session: Dashboard when signed in, Sign in otherwise.
+  const account = useSession() ? { to: "/dashboard" as const, label: "Dashboard" } : { to: "/account" as const, label: "Sign in" };
   useEffect(() => { setOpen(false); }, [location.pathname]);
   useEffect(() => { if (!open) return; const html = document.documentElement.style.overflow, body = document.body.style.overflow; document.documentElement.style.overflow = "hidden"; document.body.style.overflow = "hidden"; const escape = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); }; window.addEventListener("keydown", escape); return () => { document.documentElement.style.overflow = html; document.body.style.overflow = body; window.removeEventListener("keydown", escape); }; }, [open]);
   const [scrolled, setScrolled] = useState(false);
@@ -44,12 +49,13 @@ export function SiteHeader() {
     <header className={`fixed inset-x-0 top-0 z-[90] bg-background transition-colors duration-500 ${scrolled ? "border-b border-hairline bg-background" : "border-b border-transparent"}`}>
       <Container className="flex h-16 md:h-[72px] items-center justify-between">
         <Wordmark />
-        <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} className="border-b border-transparent pb-1 text-[13px] text-muted-foreground transition-colors hover:text-brand-teal-bright" activeOptions={{ exact: true }} activeProps={{ className: "!border-primary !text-foreground" }}>{n.label}</Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-6 xl:flex">
+        <div className="hidden items-center gap-5 xl:flex">
+          <Link to={account.to} className="text-[13px] text-muted-foreground transition-colors hover:text-brand-teal-bright">{account.label}</Link>
           <Button asChild className={`${btn()} h-auto !px-4 !py-2 !text-base`}><Link to="/join">Join JOMOVERSE</Link></Button>
         </div>
         <Button variant="ghost" size="icon" className="xl:hidden min-h-12 min-w-12" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-6 w-6" strokeWidth={1.5} /></Button>
@@ -61,7 +67,7 @@ export function SiteHeader() {
               <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label="Close menu"><X className="h-6 w-6" strokeWidth={1.5} /></Button>
             </Container>
             <Container className="flex flex-1 flex-col justify-center gap-3 py-6">
-              {[...nav, { to: "/join" as const, label: "Join JOMOVERSE" }].map((n, i) => (
+              {[...nav, account, { to: "/join" as const, label: "Join JOMOVERSE" }].map((n, i) => (
                 <motion.div key={n.to + n.label} initial={{ y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.05 * i, duration: 0.6, ease: EASE }}>
                   <Link to={n.to} onClick={() => setOpen(false)} className="font-sans text-2xl font-medium">{n.label}</Link>
                 </motion.div>
