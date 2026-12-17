@@ -25,3 +25,5 @@
 - [x] Add member sign-in, Projects board, brand "Post a Project" dashboard and creator proposals. Access rules verified with a rolled-back dry run; signed-in screens not yet exercised in a browser (no test account).
 - [x] Add Contests pages and admin contest management (admin screens not yet exercised signed in).
 - [ ] Take the $20 contest registration payment — Lovable Payments is unavailable for India; Razorpay needs the user's go-ahead (question skipped).
+- [x] Post three clearly labelled demo projects with illustrative INR budgets; verify public display.
+- [ ] Add real contests in Delhi, Hyderabad, Mumbai and Bengaluru — waiting for titles, dates, venues, briefs, prizes and rules.
