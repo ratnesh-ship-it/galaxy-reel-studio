@@ -19,16 +19,17 @@ export type Database = {
           action: string
           admin_email: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           target_id: string | null
           target_type: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_email: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
           target_type: string
@@ -37,7 +38,7 @@ export type Database = {
           action?: string
           admin_email?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
           target_type?: string
@@ -51,6 +52,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -81,6 +83,7 @@ export type Database = {
           utm_params: Json | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           company: string
@@ -134,6 +137,7 @@ export type Database = {
           tools: string[]
           utm_params: Json | null
         }
+        ComputedFields: never
         Insert: {
           avatar_slug?: string
           avatar_url?: string | null
@@ -190,6 +194,7 @@ export type Database = {
           status: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           brand_name: string
           budget: string
@@ -243,6 +248,7 @@ export type Database = {
           primary_speciality: string | null
           public_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_tools?: string[]
           avatar_category?: string
@@ -283,6 +289,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -302,8 +309,8 @@ export type Database = {
     Functions: {
       avatar_identity: { Args: { slug: string }; Returns: Json }
       creator_launch_id: { Args: { launch_code: string }; Returns: string }
-      is_admin: { Args: never; Returns: boolean }
-      is_jv_admin: { Args: never; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_jv_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
