@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contestSchema, countdown, DEFAULT_CONTEST_FEE, feeLabel, projectCategories, projectFields, projectSchema, safeReturnPath, searchTerm, timeAgo } from '@/lib/board';
+import { acceptsProposals, canMessage, matchingCategories, parseTags, skillsFirst, contestSchema, countdown, DEFAULT_CONTEST_FEE, feeLabel, projectCategories, projectFields, projectSchema, safeReturnPath, searchTerm, timeAgo } from '@/lib/board';
 
 const now = Date.parse('2026-12-17T12:00:00Z');
 describe('project board', () => {
@@ -37,4 +37,22 @@ describe('contests', () => {
     expect(contestSchema.safeParse({ ...ok, registration_fee_usd: -1 }).success).toBe(false);
     expect(contestSchema.safeParse({ ...ok, deadline: '' }).success).toBe(false);
   });
+});
+describe('dashboards', () => {
+  it('shows a creator projects in their chosen categories first', () => {
+    const list = [{ id: 1, category: 'AI Ad' }, { id: 2, category: 'AI Film' }, { id: 3, category: 'Other' }, { id: 4, category: 'AI Film' }];
+    expect(skillsFirst(list, ['AI Film']).map(p => p.id)).toEqual([2, 4, 1, 3]);
+    expect([...matchingCategories(['AI Video', 'Music Videos', 'Animation'])].sort()).toEqual(['AI Video', 'Other']);
+  });
+  it('takes proposals only while a project is open and visible', () => {
+    const open = { status: 'Open', is_published: true, admin_hidden: false };
+    expect(acceptsProposals(open)).toBe(true);
+    expect(acceptsProposals({ ...open, status: 'In Progress' })).toBe(false);
+    expect(acceptsProposals({ ...open, status: 'Closed' })).toBe(false);
+    expect(acceptsProposals({ ...open, admin_hidden: true })).toBe(false);
+  });
+  it('opens messages only after a proposal is shortlisted or accepted', () => {
+    expect(['Pending', 'Shortlisted', 'Accepted', 'Rejected'].map(canMessage)).toEqual([false, true, true, false]);
+  });
+  it('cleans portfolio tags', () => { expect(parseTags(' #sci-fi, Product ,, product, 30s ')).toEqual(['sci-fi', 'Product', '30s']); });
 });

@@ -28,6 +28,8 @@ import { Route as ContestsIndexRouteImport } from './routes/contests.index'
 import { Route as ContestsContestIdRouteImport } from './routes/contests.$contestId'
 import { Route as CreatorsIndexRouteImport } from './routes/creators.index'
 import { Route as CreatorsPublicIdRouteImport } from './routes/creators.$publicId'
+import { Route as DashboardBrandRouteImport } from './routes/dashboard_.brand'
+import { Route as DashboardCreatorRouteImport } from './routes/dashboard_.creator'
 import { Route as AuthenticatedAdminAdminAdminsRouteImport } from './routes/_authenticated/_admin.admin_.admins'
 import { Route as AuthenticatedAdminAdminBrandsRouteImport } from './routes/_authenticated/_admin.admin_.brands'
 import { Route as AuthenticatedAdminAdminContestsRouteImport } from './routes/_authenticated/_admin.admin_.contests'
@@ -132,6 +134,16 @@ const CreatorsPublicIdRoute = CreatorsPublicIdRouteImport.update({
   path: '/$publicId',
   getParentRoute: () => CreatorsRoute,
 } as any)
+const DashboardBrandRoute = DashboardBrandRouteImport.update({
+  id: '/dashboard_/brand',
+  path: '/dashboard/brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardCreatorRoute = DashboardCreatorRouteImport.update({
+  id: '/dashboard_/creator',
+  path: '/dashboard/creator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminAdminAdminsRoute =
   AuthenticatedAdminAdminAdminsRouteImport.update({
     id: '/admin_/admins',
@@ -209,6 +221,8 @@ export interface FileRoutesByFullPath {
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/contests/$contestId': typeof ContestsContestIdRoute
   '/creators/$publicId': typeof CreatorsPublicIdRoute
+  '/dashboard/brand': typeof DashboardBrandRoute
+  '/dashboard/creator': typeof DashboardCreatorRoute
   '/contests/': typeof ContestsIndexRoute
   '/creators/': typeof CreatorsIndexRoute
   '/admin/admins': typeof AuthenticatedAdminAdminAdminsRoute
@@ -237,6 +251,8 @@ export interface FileRoutesByTo {
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/contests/$contestId': typeof ContestsContestIdRoute
   '/creators/$publicId': typeof CreatorsPublicIdRoute
+  '/dashboard/brand': typeof DashboardBrandRoute
+  '/dashboard/creator': typeof DashboardCreatorRoute
   '/contests': typeof ContestsIndexRoute
   '/creators': typeof CreatorsIndexRoute
   '/admin/admins': typeof AuthenticatedAdminAdminAdminsRoute
@@ -269,6 +285,8 @@ export interface FileRoutesById {
   '/admin_/reset-password': typeof AdminResetPasswordRoute
   '/contests/$contestId': typeof ContestsContestIdRoute
   '/creators/$publicId': typeof CreatorsPublicIdRoute
+  '/dashboard_/brand': typeof DashboardBrandRoute
+  '/dashboard_/creator': typeof DashboardCreatorRoute
   '/contests/': typeof ContestsIndexRoute
   '/creators/': typeof CreatorsIndexRoute
   '/_authenticated/_admin/admin_/admins': typeof AuthenticatedAdminAdminAdminsRoute
@@ -300,6 +318,8 @@ export interface FileRouteTypes {
     | '/admin/reset-password'
     | '/contests/$contestId'
     | '/creators/$publicId'
+    | '/dashboard/brand'
+    | '/dashboard/creator'
     | '/contests/'
     | '/creators/'
     | '/admin/admins'
@@ -328,6 +348,8 @@ export interface FileRouteTypes {
     | '/admin/reset-password'
     | '/contests/$contestId'
     | '/creators/$publicId'
+    | '/dashboard/brand'
+    | '/dashboard/creator'
     | '/contests'
     | '/creators'
     | '/admin/admins'
@@ -359,6 +381,8 @@ export interface FileRouteTypes {
     | '/admin_/reset-password'
     | '/contests/$contestId'
     | '/creators/$publicId'
+    | '/dashboard_/brand'
+    | '/dashboard_/creator'
     | '/contests/'
     | '/creators/'
     | '/_authenticated/_admin/admin_/admins'
@@ -389,6 +413,8 @@ export interface RootRouteChildren {
   ShowcaseRoute: typeof ShowcaseRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   ContestsContestIdRoute: typeof ContestsContestIdRoute
+  DashboardBrandRoute: typeof DashboardBrandRoute
+  DashboardCreatorRoute: typeof DashboardCreatorRoute
   ContestsIndexRoute: typeof ContestsIndexRoute
 }
 
@@ -526,6 +552,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/creators/$publicId'
       preLoaderRoute: typeof CreatorsPublicIdRouteImport
       parentRoute: typeof CreatorsRoute
+    }
+    '/dashboard_/brand': {
+      id: '/dashboard_/brand'
+      path: '/dashboard/brand'
+      fullPath: '/dashboard/brand'
+      preLoaderRoute: typeof DashboardBrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard_/creator': {
+      id: '/dashboard_/creator'
+      path: '/dashboard/creator'
+      fullPath: '/dashboard/creator'
+      preLoaderRoute: typeof DashboardCreatorRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/_admin/admin_/admins': {
       id: '/_authenticated/_admin/admin_/admins'
@@ -673,6 +713,8 @@ const rootRouteChildren: RootRouteChildren = {
   ShowcaseRoute: ShowcaseRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   ContestsContestIdRoute: ContestsContestIdRoute,
+  DashboardBrandRoute: DashboardBrandRoute,
+  DashboardCreatorRoute: DashboardCreatorRoute,
   ContestsIndexRoute: ContestsIndexRoute,
 }
 export const routeTree = rootRouteImport

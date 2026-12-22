@@ -56,3 +56,4 @@ use the editor.
 
 - Member (brand/creator) features live in `src/components/board/*`, `src/lib/board.ts` and `src/hooks/use-member.ts`; their pages are public routes that gate actions inline, because `_authenticated` is the admin gate and redirects to `/admin`.
 - New tables inherit full default privileges for anon/authenticated: REVOKE ALL first, then grant, or column-level grants are ignored. Uploaded images sit in the private `public-media` bucket and are shown through short-lived signed links (public buckets are blocked).
+- Member dashboards are one flat route per role (`/dashboard/brand`, `/dashboard/creator`) with the section in the `s` search param, wrapped by `DashboardShell`, which redirects the other role; brands read applicants only through security-definer database functions so creator identity never reaches the browser.

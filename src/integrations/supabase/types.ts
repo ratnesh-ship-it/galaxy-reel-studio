@@ -116,6 +116,39 @@ export type Database = {
         }
         Relationships: []
       }
+      contest_entries: {
+        Row: {
+          contest_id: string
+          created_at: string
+          creator_id: string
+          id: string
+          payment_status: string
+        }
+        ComputedFields: never
+        Insert: {
+          contest_id: string
+          created_at?: string
+          creator_id?: string
+          id?: string
+          payment_status?: string
+        }
+        Update: {
+          contest_id?: string
+          created_at?: string
+          creator_id?: string
+          id?: string
+          payment_status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contest_entries_contest_id_fkey"
+            columns: ["contest_id"]
+            isOneToOne: false
+            referencedRelation: "contests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contests: {
         Row: {
           banner_path: string | null
@@ -282,6 +315,7 @@ export type Database = {
           display_name: string
           photo_path: string | null
           role_title: string | null
+          skills: string[]
           user_id: string
         }
         ComputedFields: never
@@ -292,6 +326,7 @@ export type Database = {
           display_name: string
           photo_path?: string | null
           role_title?: string | null
+          skills?: string[]
           user_id?: string
         }
         Update: {
@@ -301,7 +336,42 @@ export type Database = {
           display_name?: string
           photo_path?: string | null
           role_title?: string | null
+          skills?: string[]
           user_id?: string
+        }
+        Relationships: []
+      }
+      portfolio_items: {
+        Row: {
+          category: string
+          created_at: string
+          creator_id: string
+          id: string
+          link: string | null
+          media_path: string | null
+          tags: string[]
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          creator_id?: string
+          id?: string
+          link?: string | null
+          media_path?: string | null
+          tags?: string[]
+          title: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          creator_id?: string
+          id?: string
+          link?: string | null
+          media_path?: string | null
+          tags?: string[]
+          title?: string
         }
         Relationships: []
       }
@@ -313,6 +383,7 @@ export type Database = {
           message: string
           portfolio_link: string | null
           project_id: string
+          status: string
         }
         ComputedFields: never
         Insert: {
@@ -322,6 +393,7 @@ export type Database = {
           message: string
           portfolio_link?: string | null
           project_id: string
+          status?: string
         }
         Update: {
           created_at?: string
@@ -330,6 +402,7 @@ export type Database = {
           message?: string
           portfolio_link?: string | null
           project_id?: string
+          status?: string
         }
         Relationships: [
           {
@@ -356,6 +429,9 @@ export type Database = {
           poster_name: string
           poster_photo_path: string | null
           poster_role: string | null
+          reference_files: string[]
+          reference_links: string | null
+          status: string
           title: string
         }
         ComputedFields: never
@@ -373,6 +449,9 @@ export type Database = {
           poster_name?: string
           poster_photo_path?: string | null
           poster_role?: string | null
+          reference_files?: string[]
+          reference_links?: string | null
+          status?: string
           title: string
         }
         Update: {
@@ -389,9 +468,45 @@ export type Database = {
           poster_name?: string
           poster_photo_path?: string | null
           poster_role?: string | null
+          reference_files?: string[]
+          reference_links?: string | null
+          status?: string
           title?: string
         }
         Relationships: []
+      }
+      proposal_messages: {
+        Row: {
+          body: string
+          created_at: string
+          id: string
+          proposal_id: string
+          sender_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body: string
+          created_at?: string
+          id?: string
+          proposal_id: string
+          sender_id?: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          id?: string
+          proposal_id?: string
+          sender_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "proposal_messages_proposal_id_fkey"
+            columns: ["proposal_id"]
+            isOneToOne: false
+            referencedRelation: "project_proposals"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       public_creators: {
         Row: {
@@ -470,9 +585,34 @@ export type Database = {
     }
     Functions: {
       avatar_identity: { Args: { slug: string }; Returns: Json }
+      brand_can_view_creator: { Args: { creator: string }; Returns: boolean }
+      brand_proposals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          creator_code: string
+          creator_skills: string[]
+          id: string
+          message: string
+          portfolio: Json
+          portfolio_link: string
+          project_id: string
+          project_title: string
+          status: string
+        }[]
+      }
+      creator_code: { Args: { uid: string }; Returns: string }
       creator_launch_id: { Args: { launch_code: string }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_jv_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      my_conversation_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      set_proposal_status: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

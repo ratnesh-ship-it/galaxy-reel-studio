@@ -10,6 +10,10 @@ import { Container, Label, Lines, Reveal, Section, btn, List, Marquee, EASE } fr
 
 import { Button } from "@/components/ui/button";
 import { MissionButton } from "@/components/mission/MissionEntry";
+// "I'm a Brand" / "I'm an AI Creator" open the matching sign-up.
+function SignUpButton({ role, children, className = "", variant = "primary" }: { role: "brand" | "creator"; children: React.ReactNode; className?: string; variant?: "primary" | "outline" }) {
+  return <Button asChild variant={variant === "outline" ? "outline" : "default"} className={`${btn(variant)} h-auto ${className}`}><Link to="/account" search={{ role, signup: "yes" }}>{children}</Link></Button>;
+}
 
 const Astronaut3D = lazy(() => import("@/components/three/Astronaut"));
 const Globe = lazy(() => import("@/components/three/Globe"));
@@ -47,7 +51,7 @@ export function Hero() {
         <div className="hero-copy max-w-[900px] lg:max-w-[70%]">
           <h1 className="hero-headline"><span>Launch Your First AI Film</span><span>Your First AI Ad</span><span className="text-brand-teal-bright">Today</span></h1>
           <p className="mt-8 text-muted-foreground">Where Brands Meet AI Creators</p>
-          <div className="cta-actions mt-10 flex flex-wrap gap-3"><MissionButton path="brand" className={btn()}>I'm a Brand</MissionButton><MissionButton path="creator" variant="outline" className={btn("outline")}>I'm an AI Creator</MissionButton></div>
+          <div className="cta-actions mt-10 flex flex-wrap gap-3"><SignUpButton role="brand" className={btn()}>I'm a Brand</SignUpButton><SignUpButton role="creator" variant="outline" className={btn("outline")}>I'm an AI Creator</SignUpButton></div>
         </div>
       </Container>
       <div className="hero-scroll absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3" aria-hidden>
@@ -86,7 +90,7 @@ export function JoinSection() {
             <Label>{p.t}</Label>
             <h3 className="font-display mt-6 text-4xl md:text-5xl">{p.h}</h3>
             <div className="mt-10"><List items={p.items} /></div>
-            <MissionButton path={i === 0 ? "brand" : "creator"} variant={p.v} className="mt-10">{p.cta}</MissionButton>
+            <SignUpButton role={i === 0 ? "brand" : "creator"} variant={p.v} className="mt-10">{p.cta}</SignUpButton>
           </Reveal>
         ))}
       </div>
@@ -177,8 +181,8 @@ function FilmFrame() {
 
 const brandBenefits = ["Discover creators", "Post briefs", "Hire for films & ads", "Build partnerships"];
 const creatorBenefits = ["Build your portfolio", "Showcase your work", "Get project invites", "Get paid"];
-export function BrandsSection({n="04",showCta=true}:{n?:string;showCta?:boolean}) { return <Section><Label>For Brands</Label><h2 className="type-section mt-6">Find and hire AI creators</h2><div className="mt-10"><List items={brandBenefits} cols={2}/></div>{showCta&&<MissionButton path="brand" className="mt-8">I'm a Brand</MissionButton>}</Section>; }
-export function CreatorsSection({n="05",showCta=true}:{n?:string;showCta?:boolean}) { return <Section><Label>For Creators</Label><h2 className="type-section mt-6">Get discovered by brands</h2><div className="mt-10"><List items={creatorBenefits} cols={2}/></div>{showCta&&<MissionButton path="creator" className="mt-8">I'm an AI Creator</MissionButton>}</Section>; }
+export function BrandsSection({n="04",showCta=true}:{n?:string;showCta?:boolean}) { return <Section><Label>For Brands</Label><h2 className="type-section mt-6">Find and hire AI creators</h2><div className="mt-10"><List items={brandBenefits} cols={2}/></div>{showCta&&<SignUpButton role="brand" className="mt-8">I'm a Brand</SignUpButton>}</Section>; }
+export function CreatorsSection({n="05",showCta=true}:{n?:string;showCta?:boolean}) { return <Section><Label>For Creators</Label><h2 className="type-section mt-6">Get discovered by brands</h2><div className="mt-10"><List items={creatorBenefits} cols={2}/></div>{showCta&&<SignUpButton role="creator" className="mt-8">I'm an AI Creator</SignUpButton>}</Section>; }
 export function CommunitySection({showCta=true}:{showCta?:boolean}) { return <Section><Label>Community</Label><h1 className="type-section mt-6">A Creative Movement</h1><div className="mt-10 flex flex-wrap gap-4">{["Creator networking","Filmmaking challenges","Creative collaborations","Learning & masterclasses"].map(t=><span key={t} className="border-b border-brand-teal-bright py-3 text-brand-teal-bright">{t}</span>)}</div><MissionButton path="creator" className="mt-10">Join the Community</MissionButton></Section>; }
 
 export function ShowcaseSection({ showCta = true }: { showCta?: boolean }) {
@@ -233,8 +237,8 @@ export function FinalCTA() {
         <Lines className="mx-auto max-w-[1100px] type-section" lines={["The Future of Creativity", "Is Being Created Now"]} />
         <Reveal delay={0.3}>
           <div className="cta-actions mt-12 flex flex-wrap justify-center gap-3">
-            <MissionButton path="brand" className={btn()}>I'm a Brand</MissionButton>
-            <MissionButton path="creator" variant="outline" className={btn("outline")}>I'm an AI Creator</MissionButton>
+            <SignUpButton role="brand" className={btn()}>I'm a Brand</SignUpButton>
+            <SignUpButton role="creator" variant="outline" className={btn("outline")}>I'm an AI Creator</SignUpButton>
           </div>
         </Reveal>
       </Container>

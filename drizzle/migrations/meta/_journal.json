@@ -85,6 +85,13 @@
       "when": 1797526078721,
       "tag": "0011_tighten_board_privileges",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797918930923,
+      "tag": "0012_brand_and_creator_dashboards",
+      "breakpoints": true
     }
   ]
 }

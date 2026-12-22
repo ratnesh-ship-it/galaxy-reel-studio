@@ -53,6 +53,23 @@ export function AdminContests() {
         <Button variant="ghost" size="icon" aria-label={`Edit ${c.title}`} onClick={() => { setEditing(c); setError(''); window.scrollTo({ top: 0 }); }}><Pencil size={16} /></Button>
         <Button variant="ghost" size="icon" aria-label={`Delete ${c.title}`} onClick={() => { setRemove(c); setTyped(''); }}><Trash2 size={16} /></Button></div></td></tr>)}
     </tbody></table></div>}
+    <ContestEntries />
     <Dialog open={!!remove} onOpenChange={open => { if (!open) setRemove(null); }}><DialogContent className="admin-dialog"><DialogHeader><DialogTitle>Delete contest</DialogTitle></DialogHeader><p className="text-sm text-muted-foreground">Type DELETE to permanently remove “{remove?.title}”.</p><Input aria-label="Confirm contest deletion" value={typed} onChange={e => setTyped(e.target.value)} /><Button variant="destructive" className="admin-danger" disabled={typed !== 'DELETE' || busy} onClick={async () => { if (!remove) return; setBusy(true); const { error } = await supabase.from('contests').delete().eq('id', remove.id); if (error) toast.error('Could not delete the contest'); else { await logActivity('delete contest', 'contests', { title: remove.title }); toast.success('Contest deleted'); if (editing?.id === remove.id) reset(); setRemove(null); await refetch(); } setBusy(false); }}>Delete permanently</Button></DialogContent></Dialog>
   </div>;
+}
+
+/** Creators registered for contests; the team marks a fee paid once it is collected. */
+function ContestEntries() {
+  const { data, refetch, isPending, error } = useQuery({ queryKey: ['admin', 'contest-entries'], queryFn: async () => {
+    const { data: entries, error } = await supabase.from('contest_entries').select('id,creator_id,payment_status,created_at,contests(title)').order('created_at', { ascending: false }).limit(1000); if (error) throw error;
+    const ids = [...new Set(entries.map(e => e.creator_id))];
+    const { data: people, error: peopleError } = ids.length ? await supabase.from('member_profiles').select('user_id,display_name,contact_email').in('user_id', ids) : { data: [], error: null }; if (peopleError) throw peopleError;
+    return { entries, people: new Map(people.map(p => [p.user_id, p])) };
+  } });
+  return <section className="admin-card"><h2>Contest registrations</h2>
+    {isPending ? <p className="mt-4">Loading registrations…</p> : error || !data ? <p role="alert" className="mt-4">Could not load registrations</p> : !data.entries.length ? <p className="mt-4 text-muted-foreground">No creator has registered yet</p> : <div className="admin-table-wrap mt-4"><table className="admin-table"><thead><tr><th>Contest</th><th>Creator</th><th>Email</th><th>Registered</th><th>Fee</th><th>Actions</th></tr></thead><tbody>
+      {data.entries.map(e => { const person = data.people.get(e.creator_id); const paid = e.payment_status === 'Paid'; return <tr key={e.id}><td><Truncated value={e.contests?.title ?? 'Contest'} /></td><td><Truncated value={person?.display_name ?? 'Creator'} /></td><td><Truncated value={person?.contact_email ?? '—'} /></td><td>{joinedDate(e.created_at)}</td><td>{e.payment_status}</td>
+        <td><Button variant="ghost" size="sm" onClick={async () => { const { error } = await supabase.from('contest_entries').update({ payment_status: paid ? 'Unpaid' : 'Paid' }).eq('id', e.id); if (error) toast.error('Could not update the registration'); else { await logActivity(paid ? 'mark contest fee unpaid' : 'mark contest fee paid', 'contest_entries', { contest: e.contests?.title ?? '' }); await refetch(); } }}>{paid ? 'Mark unpaid' : 'Mark paid'}</Button></td></tr>; })}
+    </tbody></table></div>}
+  </section>;
 }

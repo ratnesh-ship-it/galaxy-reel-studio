@@ -27,3 +27,5 @@
 - [ ] Take the $20 contest registration payment — Lovable Payments is unavailable for India; Razorpay needs the user's go-ahead (question skipped).
 - [x] Post three clearly labelled demo projects with illustrative INR budgets; verify public display.
 - [ ] Add real contests in Delhi, Hyderabad, Mumbai and Bengaluru — waiting for titles, dates, venues, briefs, prizes and rules.
+- [x] Add separate Brand and AI Creator dashboards with role sign-up, project status, proposals review (creator code only, confirmed by the user), messages, portfolio, skills and contest registration.
+- [ ] Exercise the signed-in dashboards end to end in a browser — needs a real brand and creator account.
