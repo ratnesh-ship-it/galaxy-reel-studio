@@ -92,6 +92,13 @@
       "when": 1797918930923,
       "tag": "0012_brand_and_creator_dashboards",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797919596528,
+      "tag": "0013_protect_decided_proposals",
+      "breakpoints": true
     }
   ]
 }

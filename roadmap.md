@@ -28,4 +28,5 @@
 - [x] Post three clearly labelled demo projects with illustrative INR budgets; verify public display.
 - [ ] Add real contests in Delhi, Hyderabad, Mumbai and Bengaluru — waiting for titles, dates, venues, briefs, prizes and rules.
 - [x] Add separate Brand and AI Creator dashboards with role sign-up, project status, proposals review (creator code only, confirmed by the user), messages, portfolio, skills and contest registration.
+- [x] Close the review's application-withdrawal loophole; transactional checks verify pending-only withdrawal, conversation preservation, other-creator denial, admin removal and project deletion. Private media buckets and upload limits confirmed.
 - [ ] Exercise the signed-in dashboards end to end in a browser — needs a real brand and creator account.
