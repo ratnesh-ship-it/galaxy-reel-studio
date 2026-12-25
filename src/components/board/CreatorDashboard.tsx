@@ -73,7 +73,7 @@ function SkillsSetup({ profile }: { profile: MemberProfile }) {
   </section>;
 }
 
-function Browse({ skills }: { skills: string[] }) {
+export function Browse({ skills }: { skills: string[] }) {
   const [all, setAll] = useState(false); const { data, isPending, isError } = useQuery(projectsQuery({}, 60));
   const mine = matchingCategories(skills); const ordered = skillsFirst(data?.rows ?? [], skills); const shown = all ? ordered : ordered.filter(p => mine.has(p.category));
   return <section>

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useProfile, type MemberProfile } from '@/hooks/use-member';
 import { PhotoCircle, ProfileForm, SignInPanel, type Role } from './Account';
+import { GuestDashboard } from './GuestDashboard';
 
 export const card = 'rounded-md border border-border bg-card p-5 md:p-8';
 export type Section = { id: string; label: string; icon: LucideIcon };
@@ -37,7 +38,7 @@ export function DashboardShell({ role, sections, current, children }: { role: Ro
   useEffect(() => { if (other === 'brand') void navigate({ to: '/dashboard/brand', replace: true }); else if (other) void navigate({ to: '/dashboard/creator', replace: true }); }, [other]);
   useEffect(() => { setOpen(false); }, [current]);
   if (loading) return <p className="text-muted-foreground">Loading…</p>;
-  if (!session) return <SignInPanel redirect={role === 'brand' ? '/dashboard/brand' : '/dashboard/creator'} role={role} />;
+  if (!session) return <GuestDashboard role={role} sections={sections} current={current} />;
   if (error) return <p role="alert">Your account could not load. Please refresh the page.</p>;
   if (!profile) return <div className={`mx-auto max-w-xl ${card}`}><h1 className="text-3xl font-semibold">Set up your profile</h1><p className="mb-8 mt-2 text-muted-foreground">This is how you appear on JOMOVERSE</p><ProfileForm role={role} /></div>;
   if (other) return <p className="text-muted-foreground">Taking you to your dashboard…</p>;

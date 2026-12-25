@@ -19,6 +19,7 @@ export function ContestGrid({ contests }: { contests: Contest[] }) {
     return <article key={c.id} className="flex min-w-0 flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-muted-foreground">
       <Link to="/contests/$contestId" params={{ contestId: c.id }} aria-label={c.title}><ContestBanner url={urls[c.banner_path ?? '']} title={c.title} /></Link>
       <h2 className="mt-5 break-words text-2xl font-semibold leading-snug"><Link to="/contests/$contestId" params={{ contestId: c.id }} className="hover:text-brand-teal-bright">{c.title}</Link></h2>
+      <p className="mt-2 text-sm text-muted-foreground">{c.kind === 'event' ? 'Event' : 'Contest'}{c.city ? ` · ${c.city}` : ''}{c.venue ? ` · ${c.venue}` : ''}</p>
       <dl className="mt-4 space-y-3 text-sm">
         <div><dt className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Prize</dt><dd className="mt-1 line-clamp-2 text-base text-brand-teal-bright">{c.prizes}</dd></div>
         <div className="grid grid-cols-2 gap-4"><div><dt className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Registration fee</dt><dd className="mt-1 text-base">{feeLabel(c.registration_fee_usd)}</dd></div><div><dt className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Closes in</dt><dd className="mt-1 text-base"><Countdown deadline={c.deadline} now={now} /></dd></div></div>

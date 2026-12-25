@@ -151,43 +151,61 @@ export type Database = {
       }
       contests: {
         Row: {
+          admin_hidden: boolean
           banner_path: string | null
           brief: string
+          city: string | null
           created_at: string
           deadline: string
           id: string
           is_published: boolean
+          kind: string
+          owner_id: string | null
           prizes: string
           registration_fee_usd: number
           rules: string
+          starts_at: string | null
           title: string
+          venue: string | null
           video_length: string
         }
         ComputedFields: never
         Insert: {
+          admin_hidden?: boolean
           banner_path?: string | null
           brief: string
+          city?: string | null
           created_at?: string
           deadline: string
           id?: string
           is_published?: boolean
+          kind?: string
+          owner_id?: string | null
           prizes: string
           registration_fee_usd?: number
           rules: string
+          starts_at?: string | null
           title: string
+          venue?: string | null
           video_length: string
         }
         Update: {
+          admin_hidden?: boolean
           banner_path?: string | null
           brief?: string
+          city?: string | null
           created_at?: string
           deadline?: string
           id?: string
           is_published?: boolean
+          kind?: string
+          owner_id?: string | null
           prizes?: string
           registration_fee_usd?: number
           rules?: string
+          starts_at?: string | null
           title?: string
+          venue?: string | null
           video_length?: string
         }
         Relationships: []
@@ -613,6 +631,7 @@ export type Database = {
         Args: { p_id: string; p_status: string }
         Returns: undefined
       }
+      visible_contest_banner: { Args: { path: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

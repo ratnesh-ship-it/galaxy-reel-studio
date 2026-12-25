@@ -24,6 +24,7 @@ function ContestPage() {
       <div className="min-w-0">
         <ContestBanner url={urls[c.banner_path ?? '']} title={c.title} priority />
         <h1 className="type-question mt-8 break-words">{c.title}</h1>
+        <p className="mt-3 text-muted-foreground">{c.kind === 'event' ? 'Event' : 'Contest'}{c.city ? ` · ${c.city}` : ''}{c.venue ? ` · ${c.venue}` : ''}{c.starts_at ? ` · Starts ${shortDate(c.starts_at)}` : ''}</p>
         <h2 className={`mt-10 ${heading}`}>Brief</h2><p className="mt-3 whitespace-pre-wrap break-words text-[17px] leading-relaxed">{c.brief}</p>
         <h2 className={`mt-10 ${heading}`}>Prizes</h2><p className="mt-3 whitespace-pre-wrap break-words text-xl text-brand-teal-bright">{c.prizes}</p>
         <h2 className={`mt-10 ${heading}`}>Rules</h2><p className="mt-3 whitespace-pre-wrap break-words text-[17px] leading-relaxed">{c.rules}</p>
@@ -37,7 +38,7 @@ function ContestPage() {
         <dl className="space-y-5">
           <div><dt className={heading}>Registration fee</dt><dd className="mt-1 text-2xl font-semibold">{feeLabel(c.registration_fee_usd)}</dd></div>
           <div><dt className={heading}>Closes in</dt><dd className="mt-1 text-2xl font-semibold"><Countdown deadline={c.deadline} now={now} /></dd></div>
-          <div><dt className={heading}>Video length</dt><dd className="mt-1 break-words text-lg">{c.video_length}</dd></div>
+          <div><dt className={heading}>{c.kind === 'event' ? 'Event duration / format' : 'Video length'}</dt><dd className="mt-1 break-words text-lg">{c.video_length}</dd></div>
         </dl>
         <div className="mt-8"><RegisterButton contest={c} now={now} /></div>
       </aside>

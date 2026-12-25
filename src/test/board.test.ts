@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acceptsProposals, canMessage, matchingCategories, parseTags, skillsFirst, contestSchema, countdown, DEFAULT_CONTEST_FEE, feeLabel, projectCategories, projectFields, projectSchema, safeReturnPath, searchTerm, timeAgo } from '@/lib/board';
+import { acceptsProposals, brandContestSchema, contestFields, canMessage, matchingCategories, parseTags, skillsFirst, contestSchema, countdown, DEFAULT_CONTEST_FEE, feeLabel, projectCategories, projectFields, projectSchema, safeReturnPath, searchTerm, timeAgo } from '@/lib/board';
 
 const now = Date.parse('2026-12-17T12:00:00Z');
 describe('project board', () => {
@@ -25,6 +25,14 @@ describe('project board', () => {
   });
 });
 describe('contests', () => {
+  it('keeps owner identity out of public contest reads', () => { expect(contestFields).not.toMatch(/owner|company|email|contact/); });
+  it('requires city, venue and a start date for events, with registration closing before they start', () => {
+    const event = { kind: 'event', title: 'Creator meetup', brief: 'Filmmaking workshop', prizes: 'Workshop access', registration_fee_usd: 20, deadline: '2027-01-20T12:00', video_length: '2 hours', rules: 'Bring your own work', city: 'Delhi', venue: 'Venue supplied by owner', starts_at: '2027-01-21T12:00' };
+    expect(brandContestSchema.safeParse(event).success).toBe(true);
+    for (const field of ['city', 'venue', 'starts_at']) expect(brandContestSchema.safeParse({ ...event, [field]: '' }).success).toBe(false);
+    expect(brandContestSchema.safeParse({ ...event, starts_at: '2027-01-19T12:00' }).success).toBe(false);
+    expect(brandContestSchema.safeParse({ ...event, kind: 'contest', city: '', venue: '', starts_at: '' }).success).toBe(true);
+  });
   it('defaults the registration fee to $20', () => { expect(DEFAULT_CONTEST_FEE).toBe(20); expect(feeLabel(DEFAULT_CONTEST_FEE)).toBe('$20'); expect(feeLabel(12.5)).toBe('$12.50'); });
   it('counts down to the deadline and closes after it', () => {
     expect(countdown('2026-12-20T16:12:09Z', now)).toBe('3d 04h 12m 09s');

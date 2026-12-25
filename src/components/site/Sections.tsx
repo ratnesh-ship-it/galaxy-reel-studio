@@ -10,9 +10,10 @@ import { Container, Label, Lines, Reveal, Section, btn, List, Marquee, EASE } fr
 
 import { Button } from "@/components/ui/button";
 import { MissionButton } from "@/components/mission/MissionEntry";
-// "I'm a Brand" / "I'm an AI Creator" open the matching sign-up.
+import { RoleEntryButton } from '@/components/board/RoleEntry';
+// Role buttons start account-free exploration, not account creation.
 function SignUpButton({ role, children, className = "", variant = "primary" }: { role: "brand" | "creator"; children: React.ReactNode; className?: string; variant?: "primary" | "outline" }) {
-  return <Button asChild variant={variant === "outline" ? "outline" : "default"} className={`${btn(variant)} h-auto ${className}`}><Link to="/account" search={{ role, signup: "yes" }}>{children}</Link></Button>;
+  return <RoleEntryButton role={role} variant={variant} className={`${btn(variant)} h-auto ${className}`}>{children}</RoleEntryButton>;
 }
 
 const Astronaut3D = lazy(() => import("@/components/three/Astronaut"));

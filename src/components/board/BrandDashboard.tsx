@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from '@tanstack/react-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FolderKanban, Inbox, LayoutDashboard, MessageSquare, PlusCircle, Settings } from 'lucide-react';
+import { FolderKanban, Inbox, LayoutDashboard, MessageSquare, PlusCircle, Settings, Trophy } from 'lucide-react';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
@@ -18,10 +18,11 @@ import { Field, ProfileForm } from './Account';
 import { card, DashboardShell, SectionLink, SectionTitle, Stat, StatusBadge, type Section } from './DashboardShell';
 import { Messages } from './Messages';
 import { ExternalLink, PortfolioCards } from './Portfolio';
+import { BrandContests } from './BrandContests';
 
 const sections: Section[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard }, { id: 'post', label: 'Post a Project', icon: PlusCircle }, { id: 'projects', label: 'My Projects', icon: FolderKanban },
-  { id: 'proposals', label: 'Proposals', icon: Inbox }, { id: 'messages', label: 'Messages', icon: MessageSquare }, { id: 'settings', label: 'Profile / Settings', icon: Settings },
+  { id: 'proposals', label: 'Proposals', icon: Inbox }, { id: 'contests', label: 'Contests & Events', icon: Trophy }, { id: 'publish', label: 'Create Contest / Event', icon: PlusCircle }, { id: 'messages', label: 'Messages', icon: MessageSquare }, { id: 'settings', label: 'Profile / Settings', icon: Settings },
 ];
 type BrandProposal = { id: string; project_id: string; project_title: string; message: string; portfolio_link: string | null; status: string; created_at: string; creator_code: string; creator_skills: string[]; portfolio: PortfolioItem[] };
 const portfolioList = z.array(portfolioItemSchema).catch([]);
@@ -39,6 +40,7 @@ function BrandArea({ profile, current }: { profile: MemberProfile; current: stri
   const proposals = useQuery({ queryKey: proposalsKey, queryFn: async (): Promise<BrandProposal[]> => { const { data, error } = await supabase.rpc('brand_proposals'); if (error) throw error; return data.map(row => ({ ...row, portfolio: portfolioList.parse(row.portfolio) })); } });
   const refresh = async () => { await client.invalidateQueries({ queryKey: projectsKey }); await client.invalidateQueries({ queryKey: proposalsKey }); await client.invalidateQueries({ queryKey: ['projects'] }); await client.invalidateQueries({ queryKey: ['project'] }); };
   const rows = projects.data ?? [], received = proposals.data ?? [];
+  if (current === 'contests' || current === 'publish') return <BrandContests userId={userId} />;
   if (projects.isError || proposals.isError) return <p role="alert">Your dashboard could not load. Please refresh the page.</p>;
   if (current === 'post') return <section><SectionTitle title="Post a Project" intro="Ask AI creators for videos, films or ads. It appears on the Projects page as soon as you post it" /><div className={card}><ProjectForm userId={userId} onDone={async () => { toast.success('Project posted'); await refresh(); }} /><p className="mt-6 text-sm text-muted-foreground">Your company name is never shown. Creators see only your name, photo and role</p></div></section>;
   if (current === 'projects') return <MyProjects userId={userId} loading={projects.isPending} projects={rows} proposals={received} refresh={refresh} />;

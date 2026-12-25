@@ -99,6 +99,13 @@
       "when": 1797919596528,
       "tag": "0013_protect_decided_proposals",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798219744523,
+      "tag": "0014_brand_owned_contests_events",
+      "breakpoints": true
     }
   ]
 }

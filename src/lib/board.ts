@@ -18,7 +18,8 @@ export const DEFAULT_CONTEST_FEE = 20;
 // The board never reads a company name: these are the only project fields shown publicly.
 export const projectFields = 'id,title,category,description,budget,deadline,duration_format,poster_name,poster_role,poster_photo_path,is_published,admin_hidden,created_at,status,reference_links,reference_files' as const;
 export type Project = { id: string; title: string; category: string; description: string; budget: string; deadline: string; duration_format: string; poster_name: string; poster_role: string | null; poster_photo_path: string | null; is_published: boolean; admin_hidden: boolean; created_at: string; status: string; reference_links: string | null; reference_files: string[] };
-export type Contest = { id: string; title: string; brief: string; prizes: string; registration_fee_usd: number; deadline: string; video_length: string; rules: string; banner_path: string | null; is_published: boolean; created_at: string };
+export const contestFields = 'id,title,brief,prizes,registration_fee_usd,deadline,video_length,rules,banner_path,is_published,created_at,kind,city,venue,starts_at,admin_hidden' as const;
+export type Contest = { id: string; title: string; brief: string; prizes: string; registration_fee_usd: number; deadline: string; video_length: string; rules: string; banner_path: string | null; is_published: boolean; created_at: string; kind?: string; city?: string | null; venue?: string | null; starts_at?: string | null; admin_hidden?: boolean };
 export type ProjectFilters = { q?: string | undefined; category?: string | undefined; budget?: string | undefined; sort?: string | undefined };
 
 export const projectSchema = z.object({
@@ -56,6 +57,15 @@ export const contestSchema = z.object({
   deadline: z.string().min(1, 'Choose a deadline.').refine(v => !Number.isNaN(new Date(v).getTime()), 'Choose a deadline.'),
   video_length: z.string().trim().min(1, 'Add the video length.').max(200),
   rules: z.string().trim().min(1, 'Add the rules.').max(8000),
+});
+export const brandContestSchema = contestSchema.extend({
+  kind: z.enum(['contest', 'event']),
+  city: z.string().trim().max(160),
+  venue: z.string().trim().max(300),
+  starts_at: z.string().refine(v => !v || !Number.isNaN(new Date(v).getTime()), 'Choose a valid start date.'),
+}).superRefine((v, ctx) => {
+  if (v.kind === 'event' && (!v.city || !v.venue || !v.starts_at)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Events need a city, venue and start date.' });
+  if (v.starts_at && new Date(v.starts_at) < new Date(v.deadline)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: 'Registration must close before the event starts.' });
 });
 
 /** Tags typed as "sci-fi, product, 30s": trimmed, without duplicates, at most ten. */
@@ -133,7 +143,7 @@ export const projectQuery = (id: string) => queryOptions({
 export const contestsQuery = queryOptions({
   queryKey: ['contests'] as const, staleTime: 30000,
   queryFn: () => publicRead<Contest[]>([], async () => {
-    const { data, error } = await supabase.from('contests').select('*').eq('is_published', true).order('deadline').order('id').limit(200);
+    const { data, error } = await supabase.from('contests').select(contestFields).eq('is_published', true).eq('admin_hidden', false).order('deadline').order('id').limit(200);
     if (error) throw error;
     return data;
   }, 'The contests could not load. Please try again.'),
