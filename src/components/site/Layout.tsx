@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { createPortal } from "react-dom";
 import { Container, EASE } from "./ui";
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink } from "@/components/ui/navigation-menu";
+import { RoleEntryButton } from '@/components/board/RoleEntry';
 
 const Starfield = lazy(() => import("@/components/three/Starfield"));
 
@@ -61,6 +62,7 @@ export function SiteHeader() {
               </ul></NavigationMenuContent>
             </NavigationMenuItem></NavigationMenuList>
           </NavigationMenu>
+          <RoleEntryButton>Join JOMOVERSE</RoleEntryButton>
         </nav>
         <Button variant="ghost" size="icon" className="md:hidden min-h-12 min-w-12" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-6 w-6" strokeWidth={1.5} /></Button>
       </Container>
@@ -78,6 +80,7 @@ export function SiteHeader() {
               ))}
               <Button variant="ghost" className="h-auto justify-between px-0 py-3 text-2xl font-medium" aria-expanded={creatorsOpen} aria-controls="mobile-creators" onClick={() => setCreatorsOpen(v => !v)}>Creators<ChevronDown className={`h-5 w-5 transition-transform ${creatorsOpen ? 'rotate-180' : ''}`} /></Button>
               {creatorsOpen && <div id="mobile-creators" className="flex flex-col gap-5 border-l border-primary pl-5">{creatorNav.map(n => <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="text-lg text-muted-foreground">{n.label}</Link>)}</div>}
+              <RoleEntryButton className="mt-4">Join JOMOVERSE</RoleEntryButton>
             </Container>
           </div>, document.body
         )}

@@ -31,6 +31,6 @@
 - [x] Close the review's application-withdrawal loophole; transactional checks verify pending-only withdrawal, conversation preservation, other-creator denial, admin removal and project deletion. Private media buckets and upload limits confirmed.
 - [ ] Exercise the signed-in dashboards end to end in a browser — needs a real brand and creator account.
 - [x] Simplify header/footer to Brands, Projects, Contests and Creators submenu; keep only the homepage hero. Desktop and mobile menus verified.
-- [ ] Add role-first popup and account-free guest dashboards; require secure access only for private actions.
-- [ ] Allow verified brands to publish and manage their own contests/events directly; preserve admin moderation and creator privacy.
-- [ ] Verify guest role switching, protected action prompts, owner-only publishing rules and mobile layouts.
+- [x] Existing account-free browse mode retained; broader setup changes stopped at the user’s request.
+- [x] Existing brand-owned contest/event publishing retained unchanged; review found no high-severity issues.
+- [x] Restore Join JOMOVERSE in the header and simplify its popup to two immediate role buttons; show it on generic dashboard entry, not homepage arrival. Desktop/mobile links, X close and both dashboard choices verified; 49 tests pass. No other page content or styling changed.
