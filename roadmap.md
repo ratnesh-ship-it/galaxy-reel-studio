@@ -22,15 +22,4 @@
 - [ ] Activate the admin invitation/reset link on the published site — waiting for publication; inbox delivery is not independently verified.
 - [x] Polish admin navigation, tables, detail cards, overview and dialogs without changing data or security.
 - [x] Verify signed-in admin layouts at 1440px and 390px, menus, editing, bulk selection and delete confirmation; 31 tests passed. No existing records modified or deleted.
-- [x] Add member sign-in, Projects board, brand "Post a Project" dashboard and creator proposals. Access rules verified with a rolled-back dry run; signed-in screens not yet exercised in a browser (no test account).
-- [x] Add Contests pages and admin contest management (admin screens not yet exercised signed in).
-- [ ] Take the $20 contest registration payment — Lovable Payments is unavailable for India; Razorpay needs the user's go-ahead (question skipped).
-- [x] Post three clearly labelled demo projects with illustrative INR budgets; verify public display.
-- [ ] Add real contests in Delhi, Hyderabad, Mumbai and Bengaluru — waiting for titles, dates, venues, briefs, prizes and rules.
-- [x] Add separate Brand and AI Creator dashboards with role sign-up, project status, proposals review (creator code only, confirmed by the user), messages, portfolio, skills and contest registration.
-- [x] Close the review's application-withdrawal loophole; transactional checks verify pending-only withdrawal, conversation preservation, other-creator denial, admin removal and project deletion. Private media buckets and upload limits confirmed.
-- [ ] Exercise the signed-in dashboards end to end in a browser — needs a real brand and creator account.
-- [x] Simplify header/footer to Brands, Projects, Contests and Creators submenu; keep only the homepage hero. Desktop and mobile menus verified.
-- [x] Existing account-free browse mode retained; broader setup changes stopped at the user’s request.
-- [x] Existing brand-owned contest/event publishing retained unchanged; review found no high-severity issues.
-- [x] Restore Join JOMOVERSE in the header and simplify its popup to two immediate role buttons; show it on generic dashboard entry, not homepage arrival. Desktop/mobile links, X close and both dashboard choices verified; 49 tests pass. No other page content or styling changed.
+- [x] Restore the site to the version from before Projects, Contests, dashboards, the Creators dropdown and the role popup. Their unused database tables and demo rows remain, unreferenced by any page.
